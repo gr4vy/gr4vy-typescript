@@ -9,10 +9,10 @@ Pass through 3-D Secure data to support external 3-D Secure authorisation. If us
 
 ```typescript
 const value: components.ThreeDSecureDataV1 = {
-  cavv: "3q2+78r+ur7erb7vyv66vv8=",
-  eci: "05",
   version: "2.1.0",
   directoryResponse: "C",
+  cavv: "3q2+78r+ur7erb7vyv66vv8=",
+  eci: "05",
   authenticationResponse: "Y",
   cavvAlgorithm: "A",
   xid: "12345",
@@ -23,11 +23,8 @@ const value: components.ThreeDSecureDataV1 = {
 
 ```typescript
 const value: components.ThreeDSecureDataV2 = {
-  cavv: "3q2+78r+ur7erb7vyv66vv8=",
-  eci: "05",
   version: "2.1.0",
   directoryResponse: "C",
-  directoryTransactionId: "c4e59ceb-a382-4d6a-bc87-385d591fa09d",
 };
 ```
 

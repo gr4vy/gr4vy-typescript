@@ -95,14 +95,15 @@ export const Error409$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      const remapped = remap$(v, {
+      const { request$, response$, body$, ...data } = v;
+      const remapped = remap$(data, {
         "resource_id": "resourceId",
       });
 
       return new Error409(remapped, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );

@@ -9,10 +9,10 @@ The 3DS data used for this transaction. To see full details about the 3DS calls 
 
 ```typescript
 const value: components.ThreeDSecureDataV1 = {
-  cavv: "3q2+78r+ur7erb7vyv66vv8=",
-  eci: "05",
   version: "2.1.0",
   directoryResponse: "C",
+  cavv: "3q2+78r+ur7erb7vyv66vv8=",
+  eci: "05",
   authenticationResponse: "Y",
   cavvAlgorithm: "A",
   xid: "12345",

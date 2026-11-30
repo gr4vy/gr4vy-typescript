@@ -84,10 +84,12 @@ export const Error429$inboundSchema: z.ZodType<
     body$: z.string(),
   })
     .transform((v) => {
-      return new Error429(v, {
-        request: v.request$,
-        response: v.response$,
-        body: v.body$,
+      const { request$, response$, body$, ...data } = v;
+
+      return new Error429(data, {
+        request: request$,
+        response: response$,
+        body: body$,
       });
     })
 );
