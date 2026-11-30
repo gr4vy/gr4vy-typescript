@@ -5,21 +5,21 @@
 import * as z from "zod/v3";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 import {
-  DlocalUPIWalletOptions,
-  DlocalUPIWalletOptions$Outbound,
-  DlocalUPIWalletOptions$outboundSchema,
-} from "./dlocalupiwalletoptions.js";
+  DlocalUPISubscriptionOptions,
+  DlocalUPISubscriptionOptions$Outbound,
+  DlocalUPISubscriptionOptions$outboundSchema,
+} from "./dlocalupisubscriptionoptions.js";
 
 export type DlocalUPIOptions = {
   /**
-   * Passes `wallet` data to the dLocal API for those connectors that need it.
+   * Passes `subscription` data to the dLocal API when enrolling a UPI recurring mandate. Required to tokenize a recurring payment.
    */
-  wallet?: DlocalUPIWalletOptions | null | undefined;
+  subscription?: DlocalUPISubscriptionOptions | null | undefined;
 };
 
 /** @internal */
 export type DlocalUPIOptions$Outbound = {
-  wallet?: DlocalUPIWalletOptions$Outbound | null | undefined;
+  subscription?: DlocalUPISubscriptionOptions$Outbound | null | undefined;
 };
 
 /** @internal */
@@ -29,7 +29,8 @@ export const DlocalUPIOptions$outboundSchema: z.ZodType<
   DlocalUPIOptions
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    wallet: z.nullable(DlocalUPIWalletOptions$outboundSchema).optional(),
+    subscription: z.nullable(DlocalUPISubscriptionOptions$outboundSchema)
+      .optional(),
   })
 );
 

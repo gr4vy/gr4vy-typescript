@@ -1,13 +1,13 @@
 # Frequency
 
-Indicates the frequency unit for the subscription. Allowed values are: `WEEKLY`, `MONTHLY`, `QUARTERLY`, `SEMI_ANNUAL`, `ANNUAL`.
+Indicates the frequency for the subscription. Allowed values are: `WEEKLY`, `MONTHLY`, `SEMI_ANNUAL`, `ANNUAL`.
 
 ## Example Usage
 
 ```typescript
 import { Frequency } from "@gr4vy/sdk/models/components";
 
-let value: Frequency = "WEEKLY";
+let value: Frequency = "MONTHLY";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -15,5 +15,5 @@ let value: Frequency = "WEEKLY";
 ## Values
 
 ```typescript
-"WEEKLY" | "MONTHLY" | "QUARTERLY" | "SEMI_ANNUAL" | "ANNUAL" | Unrecognized<string>
+"WEEKLY" | "MONTHLY" | "SEMI_ANNUAL" | "ANNUAL" | Unrecognized<string>
 ```

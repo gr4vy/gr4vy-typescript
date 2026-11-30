@@ -16,7 +16,7 @@ import {
 /**
  * Indicates the frequency unit for the subscription. Allowed values are: `WEEKLY`, `MONTHLY`, `QUARTERLY`, `SEMI_ANNUAL`, `ANNUAL`.
  */
-export const Frequency = {
+export const DlocalPIXSubscriptionOptionsFrequency = {
   Weekly: "WEEKLY",
   Monthly: "MONTHLY",
   Quarterly: "QUARTERLY",
@@ -26,9 +26,19 @@ export const Frequency = {
 /**
  * Indicates the frequency unit for the subscription. Allowed values are: `WEEKLY`, `MONTHLY`, `QUARTERLY`, `SEMI_ANNUAL`, `ANNUAL`.
  */
-export type Frequency = OpenEnum<typeof Frequency>;
+export type DlocalPIXSubscriptionOptionsFrequency = OpenEnum<
+  typeof DlocalPIXSubscriptionOptionsFrequency
+>;
 
 export type DlocalPIXSubscriptionOptions = {
+  /**
+   * Defines subscription start date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not specified, the default is the current date.
+   */
+  startDate?: string | null | undefined;
+  /**
+   * Defines subscription expiration date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not provided, the subscription will not expire.
+   */
+  endDate?: string | null | undefined;
   /**
    * Passes `subscription.amount` to the dLocal API for those connectors that need it.
    */
@@ -36,30 +46,24 @@ export type DlocalPIXSubscriptionOptions = {
   /**
    * Indicates the frequency unit for the subscription. Allowed values are: `WEEKLY`, `MONTHLY`, `QUARTERLY`, `SEMI_ANNUAL`, `ANNUAL`.
    */
-  frequency: Frequency;
-  /**
-   * Defines subscription start date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not specified, The default is the current date.
-   */
-  startDate?: string | null | undefined;
-  /**
-   * Defines subscription expiration date. Must be provided in ISO 8601 format `(YYYY-MM-DD`). If not provided, the subscription will not expire.
-   */
-  endDate?: string | null | undefined;
+  frequency: DlocalPIXSubscriptionOptionsFrequency;
 };
 
 /** @internal */
-export const Frequency$outboundSchema: z.ZodType<
+export const DlocalPIXSubscriptionOptionsFrequency$outboundSchema: z.ZodType<
   string,
   z.ZodTypeDef,
-  Frequency
-> = /* @__PURE__ */ lazySchema$(() => openEnums.outboundSchema(Frequency));
+  DlocalPIXSubscriptionOptionsFrequency
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(DlocalPIXSubscriptionOptionsFrequency)
+);
 
 /** @internal */
 export type DlocalPIXSubscriptionOptions$Outbound = {
-  amount?: DlocalPIXSubscriptionAmountOptions$Outbound | null | undefined;
-  frequency: string;
   start_date?: string | null | undefined;
   end_date?: string | null | undefined;
+  amount?: DlocalPIXSubscriptionAmountOptions$Outbound | null | undefined;
+  frequency: string;
 };
 
 /** @internal */
@@ -69,11 +73,11 @@ export const DlocalPIXSubscriptionOptions$outboundSchema: z.ZodType<
   DlocalPIXSubscriptionOptions
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    amount: z.nullable(DlocalPIXSubscriptionAmountOptions$outboundSchema)
-      .optional(),
-    frequency: Frequency$outboundSchema,
     startDate: z.nullable(z.string()).optional(),
     endDate: z.nullable(z.string()).optional(),
+    amount: z.nullable(DlocalPIXSubscriptionAmountOptions$outboundSchema)
+      .optional(),
+    frequency: DlocalPIXSubscriptionOptionsFrequency$outboundSchema,
   }).transform((v) => {
     return remap$(v, {
       startDate: "start_date",
