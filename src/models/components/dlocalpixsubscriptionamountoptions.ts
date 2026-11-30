@@ -9,14 +9,14 @@ import * as openEnums from "../../types/enums.js";
 import { OpenEnum } from "../../types/enums.js";
 
 /**
- * Indicates the amount type unit for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
+ * Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
  */
 export const DlocalPIXSubscriptionAmountOptionsType = {
   Fixed: "FIXED",
   Variable: "VARIABLE",
 } as const;
 /**
- * Indicates the amount type unit for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
+ * Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
  */
 export type DlocalPIXSubscriptionAmountOptionsType = OpenEnum<
   typeof DlocalPIXSubscriptionAmountOptionsType
@@ -24,11 +24,11 @@ export type DlocalPIXSubscriptionAmountOptionsType = OpenEnum<
 
 export type DlocalPIXSubscriptionAmountOptions = {
   /**
-   * Indicates the amount type unit for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
+   * Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.
    */
   type: DlocalPIXSubscriptionAmountOptionsType;
   /**
-   * Fixed subscription amount in local currency. Required only for fixed amount subscriptions depending on the payment method.
+   * Fixed subscription amount in local currency. Required only for fixed amount subscriptions.
    */
   value?: string | null | undefined;
   /**

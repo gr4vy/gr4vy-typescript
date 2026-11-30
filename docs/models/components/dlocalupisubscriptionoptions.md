@@ -1,0 +1,23 @@
+# DlocalUPISubscriptionOptions
+
+## Example Usage
+
+```typescript
+import { DlocalUPISubscriptionOptions } from "@gr4vy/sdk/models/components";
+
+let value: DlocalUPISubscriptionOptions = {
+  amount: {
+    type: "VARIABLE",
+  },
+  frequency: "MONTHLY",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                        | Type                                                                                                                                         | Required                                                                                                                                     | Description                                                                                                                                  | Example                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `startDate`                                                                                                                                  | *string*                                                                                                                                     | :heavy_minus_sign:                                                                                                                           | Defines subscription start date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not specified, the default is the current date.      | 2030-12-01                                                                                                                                   |
+| `endDate`                                                                                                                                    | *string*                                                                                                                                     | :heavy_minus_sign:                                                                                                                           | Defines subscription expiration date. Must be provided in ISO 8601 format (`YYYY-MM-DD`). If not provided, the subscription will not expire. | 2031-12-01                                                                                                                                   |
+| `amount`                                                                                                                                     | [components.DlocalUPISubscriptionAmountOptions](../../models/components/dlocalupisubscriptionamountoptions.md)                               | :heavy_check_mark:                                                                                                                           | N/A                                                                                                                                          |                                                                                                                                              |
+| `frequency`                                                                                                                                  | [components.Frequency](../../models/components/frequency.md)                                                                                 | :heavy_check_mark:                                                                                                                           | Indicates the frequency for the subscription. Allowed values are: `WEEKLY`, `MONTHLY`, `SEMI_ANNUAL`, `ANNUAL`.                              | MONTHLY                                                                                                                                      |

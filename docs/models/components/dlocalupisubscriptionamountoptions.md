@@ -1,0 +1,19 @@
+# DlocalUPISubscriptionAmountOptions
+
+## Example Usage
+
+```typescript
+import { DlocalUPISubscriptionAmountOptions } from "@gr4vy/sdk/models/components";
+
+let value: DlocalUPISubscriptionAmountOptions = {
+  type: "FIXED",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                        | Type                                                                                                                                         | Required                                                                                                                                     | Description                                                                                                                                  | Example                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `type`                                                                                                                                       | [components.DlocalUPISubscriptionAmountOptionsType](../../models/components/dlocalupisubscriptionamountoptionstype.md)                       | :heavy_check_mark:                                                                                                                           | Indicates the amount type for the subscription. Allowed values are: `FIXED`, `VARIABLE`.                                                     | FIXED                                                                                                                                        |
+| `value`                                                                                                                                      | *string*                                                                                                                                     | :heavy_minus_sign:                                                                                                                           | Fixed subscription amount in local currency. Required only for fixed amount subscriptions.                                                   | 25.00                                                                                                                                        |
+| `maxValue`                                                                                                                                   | *string*                                                                                                                                     | :heavy_minus_sign:                                                                                                                           | Maximum amount in local currency that can be charged for the subsequent recurring payments. Required only for variable amount subscriptions. | 500.00                                                                                                                                       |
