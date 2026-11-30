@@ -9,14 +9,6 @@ import { CardScheme, CardScheme$outboundSchema } from "./cardscheme.js";
 
 export type ThreeDSecureDataV2 = {
   /**
-   * The cardholder authentication value or AAV.
-   */
-  cavv: string;
-  /**
-   * The ecommerce indicator for the 3DS transaction.
-   */
-  eci: string;
-  /**
    * The version of 3-D Secure that was used.
    */
   version: string;
@@ -29,24 +21,32 @@ export type ThreeDSecureDataV2 = {
    */
   scheme?: CardScheme | null | undefined;
   /**
+   * The cardholder authentication value or AAV. May be null or omitted when `directory_response` is `I`.
+   */
+  cavv?: string | null | undefined;
+  /**
+   * The ecommerce indicator for the 3DS transaction. May be null or omitted when `directory_response` is `I`.
+   */
+  eci?: string | null | undefined;
+  /**
    * The transaction status after a the 3DS challenge. This will be null in case of a frictionless 3DS flow.
    */
   authenticationResponse?: string | null | undefined;
   /**
-   * The transaction identifier.
+   * The transaction identifier. May be null or omitted when `directory_response` is `I`.
    */
-  directoryTransactionId: string;
+  directoryTransactionId?: string | null | undefined;
 };
 
 /** @internal */
 export type ThreeDSecureDataV2$Outbound = {
-  cavv: string;
-  eci: string;
   version: string;
   directory_response: string;
   scheme?: string | null | undefined;
+  cavv?: string | null | undefined;
+  eci?: string | null | undefined;
   authentication_response?: string | null | undefined;
-  directory_transaction_id: string;
+  directory_transaction_id?: string | null | undefined;
 };
 
 /** @internal */
@@ -56,13 +56,13 @@ export const ThreeDSecureDataV2$outboundSchema: z.ZodType<
   ThreeDSecureDataV2
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    cavv: z.string(),
-    eci: z.string(),
     version: z.string(),
     directoryResponse: z.string(),
     scheme: z.nullable(CardScheme$outboundSchema).optional(),
+    cavv: z.nullable(z.string()).optional(),
+    eci: z.nullable(z.string()).optional(),
     authenticationResponse: z.nullable(z.string()).optional(),
-    directoryTransactionId: z.string(),
+    directoryTransactionId: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
       directoryResponse: "directory_response",

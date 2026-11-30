@@ -15,14 +15,6 @@ import {
 
 export type ThreeDSecureDataV1 = {
   /**
-   * The cardholder authentication value or AAV.
-   */
-  cavv: string;
-  /**
-   * The ecommerce indicator for the 3DS transaction.
-   */
-  eci: string;
-  /**
    * The version of 3-D Secure that was used.
    */
   version: string;
@@ -34,6 +26,14 @@ export type ThreeDSecureDataV1 = {
    * The scheme/brand of the card that is used for 3-D Secure.
    */
   scheme?: CardScheme | null | undefined;
+  /**
+   * The cardholder authentication value or AAV.
+   */
+  cavv: string;
+  /**
+   * The ecommerce indicator for the 3DS transaction.
+   */
+  eci: string;
   /**
    *  The response for the 3DS authentication call.
    */
@@ -55,11 +55,11 @@ export const ThreeDSecureDataV1$inboundSchema: z.ZodType<
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    cavv: z.string(),
-    eci: z.string(),
     version: z.string(),
     directory_response: z.string(),
     scheme: z.nullable(CardScheme$inboundSchema).optional(),
+    cavv: z.string(),
+    eci: z.string(),
     authentication_response: z.string(),
     cavv_algorithm: z.string(),
     xid: z.string(),
@@ -73,11 +73,11 @@ export const ThreeDSecureDataV1$inboundSchema: z.ZodType<
 );
 /** @internal */
 export type ThreeDSecureDataV1$Outbound = {
-  cavv: string;
-  eci: string;
   version: string;
   directory_response: string;
   scheme?: string | null | undefined;
+  cavv: string;
+  eci: string;
   authentication_response: string;
   cavv_algorithm: string;
   xid: string;
@@ -90,11 +90,11 @@ export const ThreeDSecureDataV1$outboundSchema: z.ZodType<
   ThreeDSecureDataV1
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    cavv: z.string(),
-    eci: z.string(),
     version: z.string(),
     directoryResponse: z.string(),
     scheme: z.nullable(CardScheme$outboundSchema).optional(),
+    cavv: z.string(),
+    eci: z.string(),
     authenticationResponse: z.string(),
     cavvAlgorithm: z.string(),
     xid: z.string(),
