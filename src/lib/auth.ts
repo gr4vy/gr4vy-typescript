@@ -204,6 +204,7 @@ export enum JWTScope {
   PaymentMethodDefinitionsWrite = "payment-method-definitions.write",
   PaymentMethodsRead = "payment-methods.read",
   PaymentMethodsWrite = "payment-methods.write",
+  PaymentMethodsDetokenizationRead = "payment-methods.detokenization.read",
   PaymentOptionsRead = "payment-options.read",
   PaymentOptionsWrite = "payment-options.write",
   PaymentServiceDefinitionsRead = "payment-service-definitions.read",
