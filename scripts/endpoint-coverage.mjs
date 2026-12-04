@@ -23,7 +23,7 @@ const opCatalogue = readdirSync(FUNCS_DIR)
   .filter((f) => f.endsWith(".ts"))
   .map((file) => {
     const src = readFileSync(join(FUNCS_DIR, file), "utf8");
-    const pathMatch = src.match(/pathToFunc\(\s*"([^"]+)"/);
+    const pathMatch = src.match(/(?:pathToFunc|encodePath)\(\s*"([^"]+)"/);
     const methodMatch = src.match(/method:\s*"(GET|POST|PUT|PATCH|DELETE)"/);
     if (!pathMatch || !methodMatch) return null;
     const template = pathMatch[1];
