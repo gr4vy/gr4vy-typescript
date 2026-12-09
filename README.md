@@ -394,6 +394,10 @@ try {
 * [get](docs/sdks/merchantaccounts/README.md#get) - Get a merchant account
 * [update](docs/sdks/merchantaccounts/README.md#update) - Update a merchant account
 
+#### [MerchantAccounts.NetworkTokenEnrollments](docs/sdks/networktokenenrollments/README.md)
+
+* [get](docs/sdks/networktokenenrollments/README.md#get) - Get network token enrollment
+
 #### [MerchantAccounts.ThreeDsConfiguration](docs/sdks/threedsconfiguration/README.md)
 
 * [create](docs/sdks/threedsconfiguration/README.md#create) - Create 3DS configuration for merchant
@@ -1092,6 +1096,7 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`merchantAccountsCreate`](docs/sdks/merchantaccounts/README.md#create) - Create a merchant account
 - [`merchantAccountsGet`](docs/sdks/merchantaccounts/README.md#get) - Get a merchant account
 - [`merchantAccountsList`](docs/sdks/merchantaccounts/README.md#list) - List all merchant accounts
+- [`merchantAccountsNetworkTokenEnrollmentsGet`](docs/sdks/networktokenenrollments/README.md#get) - Get network token enrollment
 - [`merchantAccountsThreeDsConfigurationCreate`](docs/sdks/threedsconfiguration/README.md#create) - Create 3DS configuration for merchant
 - [`merchantAccountsThreeDsConfigurationDelete`](docs/sdks/threedsconfiguration/README.md#delete) - Delete 3DS configuration for a merchant
 - [`merchantAccountsThreeDsConfigurationList`](docs/sdks/threedsconfiguration/README.md#list) - List 3DS configurations for merchant
