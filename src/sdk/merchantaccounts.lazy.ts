@@ -8,6 +8,7 @@ import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 import { PageIterator, unwrapResultIterator } from "../types/operations.js";
+import { NetworkTokenEnrollments } from "./networktokenenrollments.lazy.js";
 import { ThreeDsConfiguration } from "./threedsconfiguration.lazy.js";
 
 let merchantAccountsList$module:
@@ -85,6 +86,13 @@ export class MerchantAccounts extends ClientSDK {
   private _threeDsConfiguration?: ThreeDsConfiguration;
   get threeDsConfiguration(): ThreeDsConfiguration {
     return (this._threeDsConfiguration ??= new ThreeDsConfiguration(
+      this._options,
+    ));
+  }
+
+  private _networkTokenEnrollments?: NetworkTokenEnrollments;
+  get networkTokenEnrollments(): NetworkTokenEnrollments {
+    return (this._networkTokenEnrollments ??= new NetworkTokenEnrollments(
       this._options,
     ));
   }

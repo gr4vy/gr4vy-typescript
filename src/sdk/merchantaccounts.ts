@@ -11,12 +11,20 @@ import * as components from "../models/components/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 import { PageIterator, unwrapResultIterator } from "../types/operations.js";
+import { NetworkTokenEnrollments } from "./networktokenenrollments.js";
 import { ThreeDsConfiguration } from "./threedsconfiguration.js";
 
 export class MerchantAccounts extends ClientSDK {
   private _threeDsConfiguration?: ThreeDsConfiguration;
   get threeDsConfiguration(): ThreeDsConfiguration {
     return (this._threeDsConfiguration ??= new ThreeDsConfiguration(
+      this._options,
+    ));
+  }
+
+  private _networkTokenEnrollments?: NetworkTokenEnrollments;
+  get networkTokenEnrollments(): NetworkTokenEnrollments {
+    return (this._networkTokenEnrollments ??= new NetworkTokenEnrollments(
       this._options,
     ));
   }

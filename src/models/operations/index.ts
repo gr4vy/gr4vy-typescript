@@ -54,6 +54,7 @@ export * from "./getcheckoutsession.js";
 export * from "./getdigitalwallet.js";
 export * from "./getgiftcard.js";
 export * from "./getmerchantaccount.js";
+export * from "./getnetworktokenenrollment.js";
 export * from "./getpaymentlink.js";
 export * from "./getpaymentmethod.js";
 export * from "./getpaymentservice.js";
