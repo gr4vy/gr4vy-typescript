@@ -3,11 +3,36 @@
  */
 
 import { merchantAccountsNetworkTokenEnrollmentsGet } from "../funcs/merchantAccountsNetworkTokenEnrollmentsGet.js";
+import { merchantAccountsNetworkTokenEnrollmentsList } from "../funcs/merchantAccountsNetworkTokenEnrollmentsList.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
+import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
 export class NetworkTokenEnrollments extends ClientSDK {
+  /**
+   * List network token enrollments
+   *
+   * @remarks
+   * List the network token enrollments of a merchant account, newest first.
+   */
+  async list(
+    request: operations.ListNetworkTokenEnrollmentsRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<
+      operations.ListNetworkTokenEnrollmentsResponse,
+      { cursor: string }
+    >
+  > {
+    return unwrapResultIterator(merchantAccountsNetworkTokenEnrollmentsList(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * Get network token enrollment
    *

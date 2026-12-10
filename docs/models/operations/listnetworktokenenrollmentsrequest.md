@@ -1,0 +1,21 @@
+# ListNetworkTokenEnrollmentsRequest
+
+## Example Usage
+
+```typescript
+import { ListNetworkTokenEnrollmentsRequest } from "@gr4vy/sdk/models/operations";
+
+let value: ListNetworkTokenEnrollmentsRequest = {
+  merchantAccountId: "merchant-12345",
+};
+```
+
+## Fields
+
+| Field                                                                                                          | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    | Example                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `merchantAccountId`                                                                                            | *string*                                                                                                       | :heavy_check_mark:                                                                                             | The ID of the merchant account.                                                                                | merchant-12345                                                                                                 |
+| `cursor`                                                                                                       | *string*                                                                                                       | :heavy_minus_sign:                                                                                             | A pointer to the page of results to return.                                                                    | ZXhhbXBsZTE                                                                                                    |
+| `limit`                                                                                                        | *number*                                                                                                       | :heavy_minus_sign:                                                                                             | The maximum number of items that are returned.                                                                 | 20                                                                                                             |
+| `scheme`                                                                                                       | [components.CardScheme](../../models/components/cardscheme.md)[]                                               | :heavy_minus_sign:                                                                                             | Filters the results to only the enrollments that have a `scheme` that matches with any of the provided values. | [<br/>"visa"<br/>]                                                                                             |
+| `status`                                                                                                       | [components.NetworkTokenEnrollmentStatus](../../models/components/networktokenenrollmentstatus.md)[]           | :heavy_minus_sign:                                                                                             | Filters the results to only the enrollments that have a `status` that matches with any of the provided values. | [<br/>"succeeded"<br/>]                                                                                        |

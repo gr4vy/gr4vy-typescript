@@ -4,8 +4,32 @@
 
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as components from "../models/components/index.js";
+import * as operations from "../models/operations/index.js";
 import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
+
+let merchantAccountsNetworkTokenEnrollmentsList$module:
+  | Promise<
+    typeof import("../funcs/merchantAccountsNetworkTokenEnrollmentsList.js")
+  >
+  | undefined;
+const merchantAccountsNetworkTokenEnrollmentsList =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/merchantAccountsNetworkTokenEnrollmentsList.js").merchantAccountsNetworkTokenEnrollmentsList
+    >
+  ) =>
+    new APIPromise(
+      (merchantAccountsNetworkTokenEnrollmentsList$module ??= import(
+        "../funcs/merchantAccountsNetworkTokenEnrollmentsList.js"
+      ).catch((error: unknown) => {
+        merchantAccountsNetworkTokenEnrollmentsList$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.merchantAccountsNetworkTokenEnrollmentsList(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/merchantAccountsNetworkTokenEnrollmentsList.js").merchantAccountsNetworkTokenEnrollmentsList;
 
 let merchantAccountsNetworkTokenEnrollmentsGet$module:
   | Promise<
@@ -30,6 +54,28 @@ const merchantAccountsNetworkTokenEnrollmentsGet =
     )) as typeof import("../funcs/merchantAccountsNetworkTokenEnrollmentsGet.js").merchantAccountsNetworkTokenEnrollmentsGet;
 
 export class NetworkTokenEnrollments extends ClientSDK {
+  /**
+   * List network token enrollments
+   *
+   * @remarks
+   * List the network token enrollments of a merchant account, newest first.
+   */
+  async list(
+    request: operations.ListNetworkTokenEnrollmentsRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<
+      operations.ListNetworkTokenEnrollmentsResponse,
+      { cursor: string }
+    >
+  > {
+    return unwrapResultIterator(merchantAccountsNetworkTokenEnrollmentsList(
+      this,
+      request,
+      options,
+    ));
+  }
+
   /**
    * Get network token enrollment
    *
