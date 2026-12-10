@@ -83,6 +83,7 @@ export * from "./listdigitalwallets.js";
 export * from "./listgiftcardbalances.js";
 export * from "./listgiftcards.js";
 export * from "./listmerchantaccounts.js";
+export * from "./listnetworktokenenrollments.js";
 export * from "./listpaymentlinks.js";
 export * from "./listpaymentmethodnetworktokens.js";
 export * from "./listpaymentmethodpaymentservicetokens.js";

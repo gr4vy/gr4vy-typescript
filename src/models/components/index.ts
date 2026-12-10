@@ -180,6 +180,7 @@ export * from "./networktokencreate.js";
 export * from "./networktokenenrollment.js";
 export * from "./networktokenenrollmentcreator.js";
 export * from "./networktokenenrollmenterrorcode.js";
+export * from "./networktokenenrollments.js";
 export * from "./networktokenenrollmentstatus.js";
 export * from "./networktokenpaymentmethodcreate.js";
 export * from "./networktokens.js";

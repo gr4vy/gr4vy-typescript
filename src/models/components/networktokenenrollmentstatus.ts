@@ -25,3 +25,11 @@ export const NetworkTokenEnrollmentStatus$inboundSchema: z.ZodType<
 > = /* @__PURE__ */ lazySchema$(() =>
   openEnums.inboundSchema(NetworkTokenEnrollmentStatus)
 );
+/** @internal */
+export const NetworkTokenEnrollmentStatus$outboundSchema: z.ZodType<
+  string,
+  z.ZodTypeDef,
+  NetworkTokenEnrollmentStatus
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.outboundSchema(NetworkTokenEnrollmentStatus)
+);
