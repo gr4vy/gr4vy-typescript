@@ -214,6 +214,29 @@ describe(".updateToken", () => {
     expect(newDecoded.payload.nbf).toBeGreaterThan(originalDecoded.payload.nbf);
   });
 
+  test("should keep connection options when an Embed token is updated without new Embed params", async () => {
+    const originalToken = await getEmbedToken({
+      privateKey,
+      embedParams,
+      checkoutSessionId,
+      expiresIn: "1m",
+    });
+
+    const newToken = await updateToken({
+      token: originalToken,
+      expiresIn: "1m",
+      privateKey,
+    });
+
+    const originalDecoded = jwt.decode(originalToken);
+    const newDecoded = jwt.decode(newToken);
+
+    expect(newDecoded.embed.connection_options).toEqual(
+      embedParams.connectionOptions
+    );
+    expect(newDecoded.embed).toEqual(originalDecoded.embed);
+  });
+
   test("should allow an Embed token to be updated with new Embed params", async () => {
     timekeeper.freeze(Date.now());
 
