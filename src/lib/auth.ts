@@ -60,9 +60,11 @@ export const getToken = async (options: {
 
   if (scopes.includes(JWTScope.Embed) && embedParams) {
     const connOptions =
-      embedParams.connectionOptions || embedParams["connectionOptions"];
+      embedParams.connectionOptions ?? embedParams["connection_options"];
     claims["embed"] = snakeCaseKeys(embedParams, { exclude: ["metadata"] });
-    claims["embed"]["connection_options"] = connOptions;
+    if (connOptions !== undefined) {
+      claims["embed"]["connection_options"] = connOptions;
+    }
   }
 
   return jwt.sign(claims, privateKey, {
