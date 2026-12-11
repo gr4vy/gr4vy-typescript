@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 51cb4b7f-adbc-475c-a495-d8672b13ce8e
 management:
-  docChecksum: 148ba9e3a480c77757fe70af7c9e609e
+  docChecksum: 7acd09f00f17f324b71d05e3cf6802e1
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.2
-  generationVersion: 2.970.2
-  releaseVersion: 2.4.61
-  configChecksum: 48eaeaf86c2ed54f881501aa7505cdbd
+  speakeasyVersion: 1.814.3
+  generationVersion: 2.973.1
+  releaseVersion: 2.4.62
+  configChecksum: ddb6259b25112935dcb92a66e69298c2
   repoURL: https://github.com/gr4vy/gr4vy-typescript.git
   installationURL: https://github.com/gr4vy/gr4vy-typescript
   published: true
 persistentEdits:
-  generation_id: 6ee59fb0-fae1-4c98-953d-56bf59c74240
-  pristine_commit_hash: 03a43f32ec3b8cfbdb1a734792e6a397a10edfe6
-  pristine_tree_hash: d5462f646cf6b6a5eacb7bb97616ca781ffa7f44
+  generation_id: 5a798380-45d4-40f5-82aa-45441500a70f
+  pristine_commit_hash: 9f3c929442c7d46d3f2736f9adf64fb72ca0b6c7
+  pristine_tree_hash: 2cf3e29f8a81a1106d6c35579ff3ba5bfbf93730
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -3036,12 +3036,12 @@ trackedFiles:
     pristine_git_object: 6e10529a93fb4185b404d0e45a9ce98b7b0ae408
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:b972e3c097a8e4614ba265250c67a264b6bdd8d2
-    pristine_git_object: 813ecf18cdc4abcb765209f20204399c9f76c3dd
+    last_write_checksum: sha1:cdac30a8b6d810f3cbc5929967b4db441303549f
+    pristine_git_object: 7b6adc790b97fb6cbf7bc932cde5f2c4caf64f4f
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:40d5ddf0ce0b9c8099194848b8b331918d57602f
-    pristine_git_object: ce410bb10253a6d230296dbeb25b651c0cc5b802
+    last_write_checksum: sha1:1444462df485951cbcf36503acbee1b055a9cb5b
+    pristine_git_object: c5e40c3ebaac862f174fe02ae267ee526631a1de
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:45271ffd8867c65f66117c59ce98a8b3d8045841
@@ -3556,8 +3556,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:69bcc38bc5aa14fa6b05c4cc5b1f333e5742352a
-    pristine_git_object: 63a9d97dae2b8e4b7569bf7bb4b7af196c559898
+    last_write_checksum: sha1:35435a152b2011fba4dd79a847272d56401c4769
+    pristine_git_object: 56285c1d764212c455a6e3e0aaa78feecc7be406
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -10408,9 +10408,6 @@ examples:
           application/json: {"type": "error", "code": "gateway_timeout", "status": 504, "message": "Request could not be processed"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `gr4vy.merchantAccounts.networkTokenEnrollments.list()`: **Added**
 generatedFiles:
   - .gitattributes
   - .npmignore

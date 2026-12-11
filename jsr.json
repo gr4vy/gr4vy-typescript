@@ -2,7 +2,7 @@
 
 {
   "name": "@gr4vy/sdk",
-  "version": "2.4.61",
+  "version": "2.4.62",
   "exports": {
     ".": "./src/index.ts",
     "./node": "./src/node.ts",
