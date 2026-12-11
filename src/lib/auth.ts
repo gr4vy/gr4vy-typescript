@@ -60,7 +60,8 @@ export const getToken = async (options: {
 
   if (scopes.includes(JWTScope.Embed) && embedParams) {
     const connOptions =
-      embedParams.connectionOptions ?? embedParams["connection_options"];
+      embedParams.connectionOptions ??
+      (embedParams as Record<string, any>)["connection_options"];
     claims["embed"] = snakeCaseKeys(embedParams, { exclude: ["metadata"] });
     if (connOptions !== undefined) {
       claims["embed"]["connection_options"] = connOptions;
