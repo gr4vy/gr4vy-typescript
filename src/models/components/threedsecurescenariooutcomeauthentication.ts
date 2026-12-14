@@ -20,6 +20,7 @@ export const ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus = {
   R: "R",
   U: "U",
   C: "C",
+  I: "I",
   Timeout: "timeout",
 } as const;
 /**

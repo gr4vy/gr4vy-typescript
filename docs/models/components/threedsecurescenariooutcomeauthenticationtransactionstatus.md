@@ -15,5 +15,5 @@ let value: ThreeDSecureScenarioOutcomeAuthenticationTransactionStatus = "Y";
 ## Values
 
 ```typescript
-"Y" | "N" | "A" | "R" | "U" | "C" | "timeout" | Unrecognized<string>
+"Y" | "N" | "A" | "R" | "U" | "C" | "I" | "timeout" | Unrecognized<string>
 ```
