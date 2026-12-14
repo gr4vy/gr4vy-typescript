@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 51cb4b7f-adbc-475c-a495-d8672b13ce8e
 management:
-  docChecksum: 707c7ed5e0af2a5466f6c6c715b5b90f
+  docChecksum: 2f7bf2755f75fb489ec2c86c422f6157
   docVersion: 1.0.0
   speakeasyVersion: 1.814.3
   generationVersion: 2.973.1
-  releaseVersion: 2.4.64
-  configChecksum: 29332a41b20a69cecf41e49ef5c17cfe
+  releaseVersion: 2.4.65
+  configChecksum: 35b77d5f7f5f34b4818053bbb80016a0
   repoURL: https://github.com/gr4vy/gr4vy-typescript.git
   installationURL: https://github.com/gr4vy/gr4vy-typescript
   published: true
 persistentEdits:
-  generation_id: 2e29fc9f-4206-4d4a-a015-6e4382d4b093
-  pristine_commit_hash: 0182c941fb4ad4ee2c98c1b6878772267e1e2afb
-  pristine_tree_hash: ff07cc2d3ec8520d53a2bf76540223c58ee0e45b
+  generation_id: 53b5d06c-95b9-40b1-b33b-9cacad138c7f
+  pristine_commit_hash: 866c92785f20ed9366ea4215d481071db0ca48e9
+  pristine_tree_hash: 2cd2b64ee84d813c789e36561451857e8a31e4ac
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -1544,16 +1544,16 @@ trackedFiles:
     pristine_git_object: 5e9cab27292a28a1172e4fdec5a1eb20afa4ed69
   docs/models/components/threedsecurescenariooutcome.md:
     id: "912435943930"
-    last_write_checksum: sha1:4d24ab2f57b09562f17169ffb4dece6b4e1e6ebc
-    pristine_git_object: db8fbdb14ff14c9fba312acc71bafe4385098be6
+    last_write_checksum: sha1:6224f84f1019b232e94291cbe7970b63c73e2cfb
+    pristine_git_object: 8d50e15850965a5bf57733ce05f89e44a968d176
   docs/models/components/threedsecurescenariooutcomeauthentication.md:
     id: 961ce7c4b099
-    last_write_checksum: sha1:024712ddf7b7ad4ca3d48d1ca7fb17428c4a8d16
-    pristine_git_object: d34b4d8e7ca0d4d6bd67aea643c5031656b75005
+    last_write_checksum: sha1:ee8a7a9ec874a7c7c29dcd776d62c24915ae0519
+    pristine_git_object: 58471122d5b094ff99c3ffb6c644ea0f2348c0e7
   docs/models/components/threedsecurescenariooutcomeauthenticationtransactionstatus.md:
     id: 1a958e956d50
-    last_write_checksum: sha1:6796710e40bb0d135b2b936b792f9eb0ba23a2f4
-    pristine_git_object: 204bac130549d8d7b6479dbf67d1d34d36439fe2
+    last_write_checksum: sha1:1c6002c61a0586d5975a7c2c359da3a5ece88908
+    pristine_git_object: 28577c7bdadf690e1ae67872c37d0633ec229ba0
   docs/models/components/threedsecurescenariooutcomeresult.md:
     id: 5f2ef4be190a
     last_write_checksum: sha1:34fa31f8d4f45a94cc132d5fe54632fb9326aa1b
@@ -3036,12 +3036,12 @@ trackedFiles:
     pristine_git_object: 6e10529a93fb4185b404d0e45a9ce98b7b0ae408
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:88d0a03067f045c78f11e54da2737ca62284f1dc
-    pristine_git_object: bdc043785d75b20b799247d6968b93469333a865
+    last_write_checksum: sha1:a26438d23db6887849c9cc920d00b7e947af3989
+    pristine_git_object: 7670d5eaab2f8cc3a5a8254e18c3bce179178edb
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:4e13ed779a9b6c28a0bc53ac409b32f60d9101a7
-    pristine_git_object: f2fab4fe7eb5b66de30a08306950e46b3b6c1ce0
+    last_write_checksum: sha1:e46e5d664bb3a181ca11579790437d9e9c6bebc1
+    pristine_git_object: be5842cca93d4fcc53c37ccff831da9f5e33f355
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:45271ffd8867c65f66117c59ce98a8b3d8045841
@@ -3556,8 +3556,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:201bf8fd77feb09b8903982bb565411fd92b6d84
-    pristine_git_object: b329a430e3bb573d493b591320ad566316701b88
+    last_write_checksum: sha1:7c062df1d5ea9fd47295c90c503eac786c53fc75
+    pristine_git_object: 07cf1b76346bd8e8364806cc1fa48499430e3678
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -4904,12 +4904,12 @@ trackedFiles:
     pristine_git_object: d461714d9bcb5bd729964114997b352a81796266
   src/models/components/threedsecurescenariooutcome.ts:
     id: 2082c8b19d0e
-    last_write_checksum: sha1:522d536b5b41a6a92114bfb7bcbab7575f68f889
-    pristine_git_object: 11f983616cfcddda1de977b45c2d1fbcee8ce364
+    last_write_checksum: sha1:366bf2e329fb538fde7d42a511bf9fa57f41e870
+    pristine_git_object: 936902bd6a656953e927cbb162e203b7a64f2983
   src/models/components/threedsecurescenariooutcomeauthentication.ts:
     id: 4f98c719db5c
-    last_write_checksum: sha1:e13e0bc0272f801f132542fdcf2b56f153b5bf88
-    pristine_git_object: 868e17049fb65c0dcf637cd7b6e7acd2463f581b
+    last_write_checksum: sha1:178bb233ba84a577c7ffc7609fe5789921c07321
+    pristine_git_object: 9de8eeef5aaf6523055d4c2bc226090a2638d1d9
   src/models/components/threedsecurescenariooutcomeresult.ts:
     id: 746e5f16abe8
     last_write_checksum: sha1:614ee3c7b0e3fb33bcfe6657d4d9f4ddc37a430b
@@ -10408,7 +10408,7 @@ examples:
           application/json: {"type": "error", "code": "gateway_timeout", "status": 504, "message": "Request could not be processed"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: "## Typescript SDK Changes:\n* `gr4vy.transactions.create()`: \n  *  `request.transactionCreate.connectionOptions` **Changed**\n* `gr4vy.transactions.update()`: \n  *  `request.transactionUpdate.connectionOptions` **Changed**\n* `gr4vy.paymentLinks.create()`: \n  *  `request.paymentLinkCreate.connectionOptions` **Changed**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `gr4vy.threeDsScenarios.create()`: \n  *  `request.threeDSecureScenarioCreate.outcome.authentication.transactionStatus.enum(i)` **Added**\n  *  `response.outcome.authentication.transactionStatus.enum(i)` **Added**\n* `gr4vy.threeDsScenarios.list()`:  `response.items[].outcome.authentication.transactionStatus.enum(i)` **Added**\n* `gr4vy.threeDsScenarios.update()`: \n  *  `request.threeDSecureScenarioUpdate.outcome.authentication.transactionStatus.enum(i)` **Added**\n  *  `response.outcome.authentication.transactionStatus.enum(i)` **Added**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore

@@ -26,7 +26,7 @@ export type ThreeDSecureScenarioOutcome = {
   version?: string | null | undefined;
   authentication: ThreeDSecureScenarioOutcomeAuthentication;
   /**
-   * 3DS result value. Required if authentication status is "C".
+   * 3DS result value. Required if authentication status is "C", ignored otherwise.
    */
   result?: ThreeDSecureScenarioOutcomeResult | null | undefined;
 };
