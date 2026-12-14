@@ -325,6 +325,18 @@ export type TransactionConnectionOptions = {
    */
   chaseorbitalCard?: ChaseOptions | null | undefined;
   /**
+   * Custom options to be passed to the `custom-custom_push` connector.
+   */
+  customCustomPush?: { [k: string]: any } | null | undefined;
+  /**
+   * Custom options to be passed to the `custom-custom_redirect` connector.
+   */
+  customCustomRedirect?: { [k: string]: any } | null | undefined;
+  /**
+   * Custom options to be passed to the `custom-custom_tokenize` connector.
+   */
+  customCustomTokenize?: { [k: string]: any } | null | undefined;
+  /**
    * Custom options to be passed to the `cybersource-anti-fraud` connector.
    */
   cybersourceAntiFraud?: CybersourceAntiFraudOptions | null | undefined;
@@ -539,6 +551,9 @@ export type TransactionConnectionOptions$Outbound = {
   "braintree-card"?: BraintreeOptions$Outbound | null | undefined;
   "chaseorbital-bank"?: ChaseBankOptions$Outbound | null | undefined;
   "chaseorbital-card"?: ChaseOptions$Outbound | null | undefined;
+  "custom-custom_push"?: { [k: string]: any } | null | undefined;
+  "custom-custom_redirect"?: { [k: string]: any } | null | undefined;
+  "custom-custom_tokenize"?: { [k: string]: any } | null | undefined;
   "cybersource-anti-fraud"?:
     | CybersourceAntiFraudOptions$Outbound
     | null
@@ -627,6 +642,9 @@ export const TransactionConnectionOptions$outboundSchema: z.ZodType<
     braintreeCard: z.nullable(BraintreeOptions$outboundSchema).optional(),
     chaseorbitalBank: z.nullable(ChaseBankOptions$outboundSchema).optional(),
     chaseorbitalCard: z.nullable(ChaseOptions$outboundSchema).optional(),
+    customCustomPush: z.nullable(z.record(z.any())).optional(),
+    customCustomRedirect: z.nullable(z.record(z.any())).optional(),
+    customCustomTokenize: z.nullable(z.record(z.any())).optional(),
     cybersourceAntiFraud: z.nullable(CybersourceAntiFraudOptions$outboundSchema)
       .optional(),
     cybersourceCard: z.nullable(CybersourceCardOptions$outboundSchema)
@@ -708,6 +726,9 @@ export const TransactionConnectionOptions$outboundSchema: z.ZodType<
       braintreeCard: "braintree-card",
       chaseorbitalBank: "chaseorbital-bank",
       chaseorbitalCard: "chaseorbital-card",
+      customCustomPush: "custom-custom_push",
+      customCustomRedirect: "custom-custom_redirect",
+      customCustomTokenize: "custom-custom_tokenize",
       cybersourceAntiFraud: "cybersource-anti-fraud",
       cybersourceCard: "cybersource-card",
       cybersourceIdeal: "cybersource-ideal",
