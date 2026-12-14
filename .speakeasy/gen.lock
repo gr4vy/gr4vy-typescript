@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 51cb4b7f-adbc-475c-a495-d8672b13ce8e
 management:
-  docChecksum: b4fbbf3ff1a407cc558b0b00e872fe67
+  docChecksum: 707c7ed5e0af2a5466f6c6c715b5b90f
   docVersion: 1.0.0
   speakeasyVersion: 1.814.3
   generationVersion: 2.973.1
-  releaseVersion: 2.4.63
-  configChecksum: 8f6d88648d58e8e9d8421c7f9e0fa296
+  releaseVersion: 2.4.64
+  configChecksum: 29332a41b20a69cecf41e49ef5c17cfe
   repoURL: https://github.com/gr4vy/gr4vy-typescript.git
   installationURL: https://github.com/gr4vy/gr4vy-typescript
   published: true
 persistentEdits:
-  generation_id: fc0f2330-e459-49ff-b60a-c33d767b08fa
-  pristine_commit_hash: b950a2c28f3c3e32bd8f35fbe8a7824186921794
-  pristine_tree_hash: 8848465576993d3628c7dd2e3517bbc34da73a99
+  generation_id: 2e29fc9f-4206-4d4a-a015-6e4382d4b093
+  pristine_commit_hash: 0182c941fb4ad4ee2c98c1b6878772267e1e2afb
+  pristine_tree_hash: ff07cc2d3ec8520d53a2bf76540223c58ee0e45b
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -1636,8 +1636,8 @@ trackedFiles:
     pristine_git_object: 35a0e8cbabc1a63f1d564f781b61760a28fd65d7
   docs/models/components/transactionconnectionoptions.md:
     id: a4843e535547
-    last_write_checksum: sha1:f74db16788788112ea8e15b35ab5a5dea646a4ad
-    pristine_git_object: 097c7f7739e6fdfb445e9fe2bf9b4d640cae6616
+    last_write_checksum: sha1:d030a7876d50d971f878930d80bd589d5098865a
+    pristine_git_object: 2944fe586a2ade2c35b2031b48bda29ee84794c1
   docs/models/components/transactioncreate.md:
     id: 652e84478e51
     last_write_checksum: sha1:6e8038a70d73007c38cb55bd5a3fabdc1a7ee4d3
@@ -3036,12 +3036,12 @@ trackedFiles:
     pristine_git_object: 6e10529a93fb4185b404d0e45a9ce98b7b0ae408
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:79e1de6de0291ccb9a8beffe9bd4bf325e457738
-    pristine_git_object: d2c1dce423b7a3e596a684d8c536a782fe131b60
+    last_write_checksum: sha1:88d0a03067f045c78f11e54da2737ca62284f1dc
+    pristine_git_object: bdc043785d75b20b799247d6968b93469333a865
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:9157bd288372810a00672a97b470fc54b0162620
-    pristine_git_object: 29afc6f56700c839a7948bf52c47b5be0bb6c46f
+    last_write_checksum: sha1:4e13ed779a9b6c28a0bc53ac409b32f60d9101a7
+    pristine_git_object: f2fab4fe7eb5b66de30a08306950e46b3b6c1ce0
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:45271ffd8867c65f66117c59ce98a8b3d8045841
@@ -3556,8 +3556,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:e1ab0496b29126042368f8097defce0bb836c951
-    pristine_git_object: fa4830e5a335c394512e34d87de69ef7530a37d4
+    last_write_checksum: sha1:201bf8fd77feb09b8903982bb565411fd92b6d84
+    pristine_git_object: b329a430e3bb573d493b591320ad566316701b88
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -4976,8 +4976,8 @@ trackedFiles:
     pristine_git_object: b2b54d86f38bc1c988d202bcfce044a0f3bcd1b6
   src/models/components/transactionconnectionoptions.ts:
     id: 3f42998a2d5b
-    last_write_checksum: sha1:726621ca8b9ab5462a792a09372d343b5e3f8285
-    pristine_git_object: c63e4e6436242e9b34a11022b9abf2df6922cf14
+    last_write_checksum: sha1:f1a30efa68a2ab2ba78fe99328eaf384b6b81b3a
+    pristine_git_object: e3ede7e03acf6ad6b0751b5a9597b03a3d850da1
   src/models/components/transactioncreate.ts:
     id: 6ba6f0cd74e3
     last_write_checksum: sha1:241c7abc34abd72af03a73e3287245441fb6fe87
@@ -10408,9 +10408,7 @@ examples:
           application/json: {"type": "error", "code": "gateway_timeout", "status": 504, "message": "Request could not be processed"}
 examplesVersion: 1.0.2
 generatedTests: {}
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `gr4vy.transactions.cancel()`:  `request.idempotencyKey` **Added**
+releaseNotes: "## Typescript SDK Changes:\n* `gr4vy.transactions.create()`: \n  *  `request.transactionCreate.connectionOptions` **Changed**\n* `gr4vy.transactions.update()`: \n  *  `request.transactionUpdate.connectionOptions` **Changed**\n* `gr4vy.paymentLinks.create()`: \n  *  `request.paymentLinkCreate.connectionOptions` **Changed**\n"
 generatedFiles:
   - .gitattributes
   - .npmignore
