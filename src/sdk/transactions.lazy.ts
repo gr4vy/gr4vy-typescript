@@ -337,12 +337,14 @@ export class Transactions extends ClientSDK {
   async cancel(
     transactionId: string,
     merchantAccountId?: string | null | undefined,
+    idempotencyKey?: string | null | undefined,
     options?: RequestOptions,
   ): Promise<components.TransactionCancel> {
     return unwrapAsync(transactionsCancel(
       this,
       transactionId,
       merchantAccountId,
+      idempotencyKey,
       options,
     ));
   }

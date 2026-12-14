@@ -36,6 +36,7 @@ export function transactionsCancel(
   client: Gr4vyCore,
   transactionId: string,
   merchantAccountId?: string | null | undefined,
+  idempotencyKey?: string | null | undefined,
   options?: RequestOptions,
 ): APIPromise<
   Result<
@@ -66,6 +67,7 @@ export function transactionsCancel(
     client,
     transactionId,
     merchantAccountId,
+    idempotencyKey,
     options,
   ));
 }
@@ -74,6 +76,7 @@ async function $do(
   client: Gr4vyCore,
   transactionId: string,
   merchantAccountId?: string | null | undefined,
+  idempotencyKey?: string | null | undefined,
   options?: RequestOptions,
 ): Promise<
   [
@@ -106,6 +109,7 @@ async function $do(
   const input: operations.CancelTransactionRequest = {
     transactionId: transactionId,
     merchantAccountId: merchantAccountId,
+    idempotencyKey: idempotencyKey,
   };
 
   const parsed = safeParse(
@@ -136,6 +140,11 @@ async function $do(
 
   const headers = new Headers(compactMap({
     Accept: "application/json",
+    "idempotency-key": encodeSimple(
+      "idempotency-key",
+      payload["idempotency-key"],
+      { explode: false, charEncoding: "none" },
+    ),
     "x-gr4vy-merchant-account-id": encodeSimple(
       "x-gr4vy-merchant-account-id",
       payload.merchantAccountId ?? client._options.merchantAccountId,
