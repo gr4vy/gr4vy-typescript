@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { Gr4vy } from "../../src";
+import { rejectsClientError } from "../utils/reach";
 import {
   cleanupEnvironment,
   createGr4vyClient,
@@ -10,10 +11,11 @@ import {
 
 let admin: Gr4vy;
 let privateKey: string;
+let merchantAccountId: string;
 
 beforeAll(async () => {
   // merchant-accounts are an admin-level resource, so use an un-scoped client.
-  ({ privateKey } = await setupMerchant());
+  ({ privateKey, merchantAccountId } = await setupMerchant());
   admin = createGr4vyClient(privateKey);
 });
 
@@ -81,6 +83,38 @@ describe("Merchant Accounts", () => {
       expect(updated.merchantName).toBe("Renamed Merchant");
 
       await admin.merchantAccounts.threeDsConfiguration.delete(id, created.id!);
+    });
+  });
+
+  describe("Network token enrollments", () => {
+    test("list, create and get reach the API", async () => {
+      const enrollments = admin.merchantAccounts.networkTokenEnrollments;
+
+      expect(await enrollments.list({ merchantAccountId })).toBeDefined();
+
+      // The API rejects an http:// website before it contacts the card scheme,
+      // so this never enrolls a merchant.
+      await rejectsClientError(
+        () =>
+          enrollments.create(
+            {
+              scheme: "mastercard",
+              legalName: "E2E Merchant Ltd",
+              displayName: "E2E Merchant",
+              websiteUrl: "http://example.com",
+            },
+            merchantAccountId
+          ),
+        "merchantAccounts.networkTokenEnrollments.create"
+      );
+      await rejectsClientError(
+        () =>
+          enrollments.get(
+            merchantAccountId,
+            "00000000-0000-0000-0000-000000000000"
+          ),
+        "merchantAccounts.networkTokenEnrollments.get"
+      );
     });
   });
 });
