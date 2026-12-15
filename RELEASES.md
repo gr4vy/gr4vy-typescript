@@ -3275,3 +3275,13 @@ Based on:
 - [typescript v2.4.65] .
 ### Releases
 - [NPM v2.4.65] https://www.npmjs.com/package/@gr4vy/sdk/v/2.4.65 - .
+
+## 2026-12-15 12:57:30
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.4 (2.973.3) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v2.4.66] .
+### Releases
+- [NPM v2.4.66] https://www.npmjs.com/package/@gr4vy/sdk/v/2.4.66 - .

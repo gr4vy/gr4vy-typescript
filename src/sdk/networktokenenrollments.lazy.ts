@@ -9,6 +9,28 @@ import { APIPromise } from "../types/async.js";
 import { unwrapAsync } from "../types/fp.js";
 import { PageIterator, unwrapResultIterator } from "../types/operations.js";
 
+let merchantAccountsNetworkTokenEnrollmentsCreate$module:
+  | Promise<
+    typeof import("../funcs/merchantAccountsNetworkTokenEnrollmentsCreate.js")
+  >
+  | undefined;
+const merchantAccountsNetworkTokenEnrollmentsCreate =
+  ((
+    ...args: Parameters<
+      typeof import("../funcs/merchantAccountsNetworkTokenEnrollmentsCreate.js").merchantAccountsNetworkTokenEnrollmentsCreate
+    >
+  ) =>
+    new APIPromise(
+      (merchantAccountsNetworkTokenEnrollmentsCreate$module ??= import(
+        "../funcs/merchantAccountsNetworkTokenEnrollmentsCreate.js"
+      ).catch((error: unknown) => {
+        merchantAccountsNetworkTokenEnrollmentsCreate$module = undefined;
+        throw error;
+      })).then((module) =>
+        module.merchantAccountsNetworkTokenEnrollmentsCreate(...args).$inspect()
+      ),
+    )) as typeof import("../funcs/merchantAccountsNetworkTokenEnrollmentsCreate.js").merchantAccountsNetworkTokenEnrollmentsCreate;
+
 let merchantAccountsNetworkTokenEnrollmentsList$module:
   | Promise<
     typeof import("../funcs/merchantAccountsNetworkTokenEnrollmentsList.js")
@@ -54,6 +76,25 @@ const merchantAccountsNetworkTokenEnrollmentsGet =
     )) as typeof import("../funcs/merchantAccountsNetworkTokenEnrollmentsGet.js").merchantAccountsNetworkTokenEnrollmentsGet;
 
 export class NetworkTokenEnrollments extends ClientSDK {
+  /**
+   * Create network token enrollment
+   *
+   * @remarks
+   * Enroll a merchant account with a card scheme for network tokens. A rejection or timeout from the provider is not an HTTP error: the enrollment is returned with a `failed` status and an `error_code`.
+   */
+  async create(
+    requestBody: operations.CreateNetworkTokenEnrollmentBody,
+    merchantAccountId: string,
+    options?: RequestOptions,
+  ): Promise<components.NetworkTokenEnrollment> {
+    return unwrapAsync(merchantAccountsNetworkTokenEnrollmentsCreate(
+      this,
+      requestBody,
+      merchantAccountId,
+      options,
+    ));
+  }
+
   /**
    * List network token enrollments
    *
