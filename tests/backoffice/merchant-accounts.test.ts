@@ -1,7 +1,6 @@
 import crypto from "crypto";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { Gr4vy } from "../../src";
-import { reaches, rejectsClientError } from "../utils/reach";
 import {
   cleanupEnvironment,
   createGr4vyClient,
@@ -11,11 +10,10 @@ import {
 
 let admin: Gr4vy;
 let privateKey: string;
-let merchantAccountId: string;
 
 beforeAll(async () => {
   // merchant-accounts are an admin-level resource, so use an un-scoped client.
-  ({ privateKey, merchantAccountId } = await setupMerchant());
+  ({ privateKey } = await setupMerchant());
   admin = createGr4vyClient(privateKey);
 });
 
@@ -87,36 +85,31 @@ describe("Merchant Accounts", () => {
   });
 
   describe("Network token enrollments", () => {
-    test("list, create and get reach the API", async () => {
-      const enrollments = admin.merchantAccounts.networkTokenEnrollments;
+    // An enrollment turns on network tokens for the whole merchant account, so
+    // enroll a new one. The sandbox simulates the card scheme.
+    test("create → list → get", async () => {
+      const id = newMerchantId();
+      trackMerchantAccount(id, privateKey);
+      await admin.merchantAccounts.create({ id, displayName: id });
 
-      // The feature is off in the sandbox, so these answer 403. The http://
-      // website means create never enrolls a merchant if it is turned on.
-      await reaches(
-        () => enrollments.list({ merchantAccountId }),
-        "merchantAccounts.networkTokenEnrollments.list"
+      const enrollments = admin.merchantAccounts.networkTokenEnrollments;
+      const created = await enrollments.create(
+        {
+          scheme: "mastercard",
+          legalName: "E2E Merchant Ltd",
+          displayName: "E2E Merchant",
+          websiteUrl: "https://www.example.com",
+        },
+        id
       );
-      await rejectsClientError(
-        () =>
-          enrollments.create(
-            {
-              scheme: "mastercard",
-              legalName: "E2E Merchant Ltd",
-              displayName: "E2E Merchant",
-              websiteUrl: "http://example.com",
-            },
-            merchantAccountId
-          ),
-        "merchantAccounts.networkTokenEnrollments.create"
-      );
-      await rejectsClientError(
-        () =>
-          enrollments.get(
-            merchantAccountId,
-            "00000000-0000-0000-0000-000000000000"
-          ),
-        "merchantAccounts.networkTokenEnrollments.get"
-      );
+      expect(created.scheme).toBe("mastercard");
+      expect(created.status).toBe("succeeded");
+
+      const page = await enrollments.list({ merchantAccountId: id });
+      expect(page.result.items.map((item) => item.id)).toEqual([created.id]);
+
+      const fetched = await enrollments.get(id, created.id);
+      expect(fetched.id).toBe(created.id);
     });
   });
 });
