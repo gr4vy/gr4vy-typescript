@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { Gr4vy } from "../../src";
-import { rejectsClientError } from "../utils/reach";
+import { reaches, rejectsClientError } from "../utils/reach";
 import {
   cleanupEnvironment,
   createGr4vyClient,
@@ -90,10 +90,12 @@ describe("Merchant Accounts", () => {
     test("list, create and get reach the API", async () => {
       const enrollments = admin.merchantAccounts.networkTokenEnrollments;
 
-      expect(await enrollments.list({ merchantAccountId })).toBeDefined();
-
-      // The API rejects an http:// website before it contacts the card scheme,
-      // so this never enrolls a merchant.
+      // The feature is off in the sandbox, so these answer 403. The http://
+      // website means create never enrolls a merchant if it is turned on.
+      await reaches(
+        () => enrollments.list({ merchantAccountId }),
+        "merchantAccounts.networkTokenEnrollments.list"
+      );
       await rejectsClientError(
         () =>
           enrollments.create(
