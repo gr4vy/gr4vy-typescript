@@ -489,6 +489,10 @@ export type TransactionConnectionOptions = {
    */
   stripeAffirm?: StripeOptions | null | undefined;
   /**
+   * Custom options to be passed to the `stripe-bancontact` connector.
+   */
+  stripeBancontact?: StripeOptions | null | undefined;
+  /**
    * Custom options to be passed to the `stripe-card` connector.
    */
   stripeCard?: StripeCardOptions | null | undefined;
@@ -601,6 +605,7 @@ export type TransactionConnectionOptions$Outbound = {
     | undefined;
   "ryft-card"?: RyftCardOptions$Outbound | null | undefined;
   "stripe-affirm"?: StripeOptions$Outbound | null | undefined;
+  "stripe-bancontact"?: StripeOptions$Outbound | null | undefined;
   "stripe-card"?: StripeCardOptions$Outbound | null | undefined;
   "stripe-klarna"?: StripeOptions$Outbound | null | undefined;
   "stripe-onelink"?: StripeOptions$Outbound | null | undefined;
@@ -691,6 +696,7 @@ export const TransactionConnectionOptions$outboundSchema: z.ZodType<
       .optional(),
     ryftCard: z.nullable(RyftCardOptions$outboundSchema).optional(),
     stripeAffirm: z.nullable(StripeOptions$outboundSchema).optional(),
+    stripeBancontact: z.nullable(StripeOptions$outboundSchema).optional(),
     stripeCard: z.nullable(StripeCardOptions$outboundSchema).optional(),
     stripeKlarna: z.nullable(StripeOptions$outboundSchema).optional(),
     stripeOnelink: z.nullable(StripeOptions$outboundSchema).optional(),
@@ -767,6 +773,7 @@ export const TransactionConnectionOptions$outboundSchema: z.ZodType<
       riskifiedAntiFraud: "riskified-anti-fraud",
       ryftCard: "ryft-card",
       stripeAffirm: "stripe-affirm",
+      stripeBancontact: "stripe-bancontact",
       stripeCard: "stripe-card",
       stripeKlarna: "stripe-klarna",
       stripeOnelink: "stripe-onelink",
