@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 51cb4b7f-adbc-475c-a495-d8672b13ce8e
 management:
-  docChecksum: 77fcf19ca57be7b10ea2e2ec93f6695c
+  docChecksum: 6cf7619de5c77f8066618e9c27c9197d
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.4
-  generationVersion: 2.973.3
-  releaseVersion: 2.4.68
-  configChecksum: f19abf73a2ac9cb7ea078f08f71364f3
+  speakeasyVersion: 1.814.6
+  generationVersion: 2.973.6
+  releaseVersion: 2.4.69
+  configChecksum: d49bf5e6a4d8e9ba4d380cc563bc847a
   repoURL: https://github.com/gr4vy/gr4vy-typescript.git
   installationURL: https://github.com/gr4vy/gr4vy-typescript
   published: true
 persistentEdits:
-  generation_id: 4ceee03f-893c-44be-a079-0db90624975a
-  pristine_commit_hash: 2c7463e311867558d1e48a52312ef21864104ca9
-  pristine_tree_hash: 1ca0027d2b3f84ecb8b84948e925935d68f3f0f2
+  generation_id: e0a79f4c-a2d6-4717-af2b-cb3936d70fdd
+  pristine_commit_hash: 114e5ce3d5b0b39caf2d161f3dc931723a164f2d
+  pristine_tree_hash: 68ec2dc038c5abf902f758f336f5470e0821b770
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -780,8 +780,8 @@ trackedFiles:
     pristine_git_object: 8f7d62a02e34bbef6c5537a9c1b1dc4b26128fb1
   docs/models/components/mastercardnetworktokenenrollmentcreate.md:
     id: 2f7a187db374
-    last_write_checksum: sha1:dfc707c448af9bfe1c3be20c64ff457aeec3779a
-    pristine_git_object: 906d9c8713b3c6a2eebe2d81995efecc8de6df41
+    last_write_checksum: sha1:96d88705aa69b935af0e1e2431eebcdf8099be2c
+    pristine_git_object: 2756e4ef85669c7d793fbcff162d1282562c2264
   docs/models/components/mattildatapioptions.md:
     id: 52f7c2825eec
     last_write_checksum: sha1:4c3b8db5432ad4e8c544835a6993663334ff3e37
@@ -1784,8 +1784,8 @@ trackedFiles:
     pristine_git_object: 83c3dddb63b79f6f9b4abc972c96868da012efcc
   docs/models/components/visanetworktokenenrollmentcreate.md:
     id: fe7d3994023c
-    last_write_checksum: sha1:ab941a1b64015bfff49142230704ed87e890c069
-    pristine_git_object: 5416f8ebcead5fe57b049a33a372c4e0b91c4bc9
+    last_write_checksum: sha1:de93ed9a33126334189542f63580e0c2b1da28f7
+    pristine_git_object: d1a03f1ca49426aad7538f0ceff9f54cab07668f
   docs/models/components/voidablefield.md:
     id: 97218cbe0103
     last_write_checksum: sha1:475a1a8100ca6afe73e21f20046683fec7770080
@@ -1996,8 +1996,8 @@ trackedFiles:
     pristine_git_object: e83f9dd0ea599787d094b4be9784d1d75df08bee
   docs/models/operations/createnetworktokenenrollmentrequest.md:
     id: 94e812a5db6b
-    last_write_checksum: sha1:195efdff571bc805e8b8f8ecb4ddf31f28d0cd73
-    pristine_git_object: 1955eef1173f9d32892bdc2b4e1b610176705d3d
+    last_write_checksum: sha1:46aab52d624c3cb25bbf1786aaa17036a75ee5c2
+    pristine_git_object: 97adcc40aa874db8e6e12597b65d157444bf0b40
   docs/models/operations/createpaymentmethodbody.md:
     id: 0d316c2294d1
     last_write_checksum: sha1:8e61840f4223ceaa4bf01d0376f2ca29262cf4f4
@@ -2960,8 +2960,8 @@ trackedFiles:
     pristine_git_object: 331726eba3c9b96c81366089d0958e583f91d16a
   docs/sdks/networktokenenrollments/README.md:
     id: 69f0edd0c74c
-    last_write_checksum: sha1:72190d3bbc5acac5a44ec8b3f579294ebca1e923
-    pristine_git_object: f113ad7a2af63798742e6a564207a88b50cbadb3
+    last_write_checksum: sha1:700f6dce73b40cfce6dcf53cf10310a8e1498950
+    pristine_git_object: 749aae293761e08558519012d9cf234dfe01d5c9
   docs/sdks/networktokens/README.md:
     id: 4c1c913867c5
     last_write_checksum: sha1:b8638719ade526cd3e17c3ad5ef72a229255f58c
@@ -3064,12 +3064,12 @@ trackedFiles:
     pristine_git_object: 6e10529a93fb4185b404d0e45a9ce98b7b0ae408
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:551a2ded0dc05d70491ab0814869f1f7e7ab066b
-    pristine_git_object: dd262119c682c6d8c957116aad668fd63b5d3b42
+    last_write_checksum: sha1:eb997782ee84c6202d1578403399765fcd17ca5b
+    pristine_git_object: 9761735a3839395ab2c03ccef8fc02f5c131b526
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:28315920a5c77d9d4bc9aba69c1554271e38687a
-    pristine_git_object: c6292c10051658da35a5aa23f4248ebae3b4282e
+    last_write_checksum: sha1:fdae534aa9453f7378b95f6963b0cbc9547cda5a
+    pristine_git_object: c8e8490a003597599772d4b19079a1a2f222bd91
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:45271ffd8867c65f66117c59ce98a8b3d8045841
@@ -3588,8 +3588,8 @@ trackedFiles:
     pristine_git_object: 0aebd8b0a4867e35cb3348fc52921c3c0b4725b7
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:25189f8620943707bc9d885202788a55890e242d
-    pristine_git_object: e9a4491b9746d0393058b980ec381eb9e921a2a8
+    last_write_checksum: sha1:6e946daee5bcbd38d4bd968dc9103f23a25453b7
+    pristine_git_object: ba996434d17e3a5d037f3631f1af3e064b8710bb
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:320ad978da272ff7ef2a1d1efd5d53a81190a936
@@ -4268,8 +4268,8 @@ trackedFiles:
     pristine_git_object: 013a9382b8ef79f66de7c3b5fcd365f69a86808a
   src/models/components/mastercardnetworktokenenrollmentcreate.ts:
     id: 6519c29953f3
-    last_write_checksum: sha1:86993147c993ec666424bb9d35bfbc6ac1762339
-    pristine_git_object: f87b4ea5c35762b5a99eabfdf35642bcab302f77
+    last_write_checksum: sha1:207757ab8d910c1023955821c66fd59e32f2b620
+    pristine_git_object: 5ba3a46af4e2ab623ed0c95a6cd24143ec6ff2d2
   src/models/components/mattildatapioptions.ts:
     id: cb3075c377a6
     last_write_checksum: sha1:5cfa93551ce7d35f9887987db7e4cc2d152195b7
@@ -5128,8 +5128,8 @@ trackedFiles:
     pristine_git_object: 6071e1949aebb2a5ed77d3dbb6446d205a586975
   src/models/components/visanetworktokenenrollmentcreate.ts:
     id: 6cef4799f2ef
-    last_write_checksum: sha1:f422e8e1abf3e9aa874af21ec062ee28398a0b50
-    pristine_git_object: f71868abcf9de64ed825856e9e612dc3d20750b0
+    last_write_checksum: sha1:7a9b4fb0471f1cadce5effe0d63dfda4455b3dd1
+    pristine_git_object: 22d74b71cb084d3e9a6eb3b572368a820fd841c9
   src/models/components/voidablefield.ts:
     id: 2a80bb6e14d8
     last_write_checksum: sha1:70c4cff0f0efc8da8e92fa2251ee38bfdbb1ca86
@@ -10468,7 +10468,7 @@ examples:
         path:
           merchant_account_id: "merchant-12345"
       requestBody:
-        application/json: {"scheme": "mastercard", "legal_name": "Example Brand Ltd", "display_name": "Example Brand", "website_url": "https://www.example.com"}
+        application/json: {"accept_existing_registration": false, "scheme": "mastercard", "legal_name": "Example Brand Ltd", "display_name": "Example Brand", "website_url": "https://www.example.com"}
       responses:
         "201":
           application/json: {"type": "network-token-enrollment", "id": "b0a3c3f2-6a8e-4d2e-9a43-1f6f3b1c2d10", "merchant_account_id": "merchant-12345", "scheme": "visa", "status": "processing", "app_id": "89e15184-ec62-4c54-9921-5c4817c17487", "accept_existing_registration": false, "created_at": "2013-07-16T19:23:00.000+00:00", "updated_at": "2013-07-16T19:23:00.000+00:00"}
@@ -10498,6 +10498,9 @@ examples:
           application/json: {"type": "error", "code": "gateway_timeout", "status": 504, "message": "Request could not be processed"}
 examplesVersion: 1.0.2
 generatedTests: {}
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `gr4vy.merchantAccounts.networkTokenEnrollments.create()`:  `requestBody` **Changed**
 generatedFiles:
   - .gitattributes
   - .npmignore

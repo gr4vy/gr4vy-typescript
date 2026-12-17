@@ -18,6 +18,10 @@ import {
 
 export type VisaNetworkTokenEnrollmentCreate = {
   /**
+   * Accept a registration that already exists with the card scheme, whoever registered it, instead of failing with `already_registered`. For Visa, the enrollment then succeeds straight away; for Mastercard, the existing program is updated with the details sent.
+   */
+  acceptExistingRegistration?: boolean | undefined;
+  /**
    * The card scheme to enroll the merchant account with.
    */
   scheme: "visa";
@@ -60,6 +64,7 @@ export type VisaNetworkTokenEnrollmentCreate = {
 
 /** @internal */
 export type VisaNetworkTokenEnrollmentCreate$Outbound = {
+  accept_existing_registration: boolean;
   scheme: "visa";
   legal_name: string;
   website_url: string;
@@ -81,6 +86,7 @@ export const VisaNetworkTokenEnrollmentCreate$outboundSchema: z.ZodType<
   VisaNetworkTokenEnrollmentCreate
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    acceptExistingRegistration: z.boolean().default(false),
     scheme: z.literal("visa"),
     legalName: z.string(),
     websiteUrl: z.string(),
@@ -95,6 +101,7 @@ export const VisaNetworkTokenEnrollmentCreate$outboundSchema: z.ZodType<
     paymentAppName: z.string(),
   }).transform((v) => {
     return remap$(v, {
+      acceptExistingRegistration: "accept_existing_registration",
       legalName: "legal_name",
       websiteUrl: "website_url",
       contactEmail: "contact_email",
