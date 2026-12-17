@@ -8,6 +8,7 @@ import { CreateNetworkTokenEnrollmentRequest } from "@gr4vy/sdk/models/operation
 let value: CreateNetworkTokenEnrollmentRequest = {
   merchantAccountId: "merchant-12345",
   requestBody: {
+    acceptExistingRegistration: false,
     scheme: "visa",
     legalName: "Example Brand Ltd",
     websiteUrl: "https://www.example.com",

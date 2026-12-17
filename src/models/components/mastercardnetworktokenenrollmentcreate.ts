@@ -8,6 +8,10 @@ import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
 
 export type MastercardNetworkTokenEnrollmentCreate = {
   /**
+   * Accept a registration that already exists with the card scheme, whoever registered it, instead of failing with `already_registered`. For Visa, the enrollment then succeeds straight away; for Mastercard, the existing program is updated with the details sent.
+   */
+  acceptExistingRegistration?: boolean | undefined;
+  /**
    * The card scheme to enroll the merchant account with.
    */
   scheme: "mastercard";
@@ -43,6 +47,7 @@ export type MastercardNetworkTokenEnrollmentCreate = {
 
 /** @internal */
 export type MastercardNetworkTokenEnrollmentCreate$Outbound = {
+  accept_existing_registration: boolean;
   scheme: "mastercard";
   legal_name: string;
   display_name: string;
@@ -60,6 +65,7 @@ export const MastercardNetworkTokenEnrollmentCreate$outboundSchema: z.ZodType<
   MastercardNetworkTokenEnrollmentCreate
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
+    acceptExistingRegistration: z.boolean().default(false),
     scheme: z.literal("mastercard"),
     legalName: z.string(),
     displayName: z.string(),
@@ -70,6 +76,7 @@ export const MastercardNetworkTokenEnrollmentCreate$outboundSchema: z.ZodType<
     contactEmail: z.nullable(z.string()).optional(),
   }).transform((v) => {
     return remap$(v, {
+      acceptExistingRegistration: "accept_existing_registration",
       legalName: "legal_name",
       displayName: "display_name",
       programName: "program_name",

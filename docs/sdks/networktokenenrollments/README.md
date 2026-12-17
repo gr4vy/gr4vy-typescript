@@ -30,6 +30,7 @@ const gr4vy = new Gr4vy({
 
 async function run() {
   const result = await gr4vy.merchantAccounts.networkTokenEnrollments.create({
+    acceptExistingRegistration: false,
     scheme: "mastercard",
     legalName: "Example Brand Ltd",
     displayName: "Example Brand",
@@ -58,6 +59,7 @@ const gr4vy = new Gr4vyCore({
 
 async function run() {
   const res = await merchantAccountsNetworkTokenEnrollmentsCreate(gr4vy, {
+    acceptExistingRegistration: false,
     scheme: "mastercard",
     legalName: "Example Brand Ltd",
     displayName: "Example Brand",
