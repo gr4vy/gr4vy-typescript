@@ -131,17 +131,27 @@ jobs:
             npm publish --access public
           fi
 
-      - name: Create the GitHub release
+      - name: Write the release notes
         env:
-          GH_TOKEN: ${{ steps.app.outputs.token }}
           VERSION: ${{ needs.gate.outputs.version }}
-          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
           {
             echo "[@gr4vy/sdk $VERSION](https://www.npmjs.com/package/@gr4vy/sdk/v/$VERSION)"
             echo
             yq -r '.releaseNotes // ""' .speakeasy/gen.lock
           } > release-notes.md
+
+      - name: Add a summary to the release notes
+        uses: gr4vy/sdk-release/release-notes@61788a0d52105b3465082b4ef5a87aee54e4a08b
+        with:
+          file: release-notes.md
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          VERSION: ${{ needs.gate.outputs.version }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
           gh release create "v$VERSION" --repo "$GITHUB_REPOSITORY" --target "$SHA" \
             --title "typescript - v$VERSION" --notes-file release-notes.md
 
